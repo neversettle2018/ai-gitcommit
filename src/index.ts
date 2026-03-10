@@ -11,7 +11,7 @@ program
   .name("ai-gitcommit")
   .version("1.0.0")
   .option("-y, --yes", "skip confirmation", false)
-  .option("-m, --model <model>", "AI model")
+  .option("-l, --lang <lang>", "language: en or zh", "en")
   .parse();
 
 const opts = program.opts();
@@ -30,7 +30,7 @@ const main = async () => {
 
   console.log("\nGenerating commit message...\n");
 
-  const msg = await generate(diff);
+  const msg = await generate(diff, opts.lang);
   console.log(`\n${msg}\n`);
 
   if (opts.yes) {

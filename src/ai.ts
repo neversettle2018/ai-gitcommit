@@ -1,19 +1,10 @@
 const MAX_DIFF = 12000;
 
-const PROMPT = `You are a git commit message generator.
-Analyze the diff and generate a concise commit message following Conventional Commits.
-Types: feat, fix, docs, style, refactor, test, chore, perf, ci, build
-
-Rules:
-- First line: type(scope): short description (max 50 chars)
-- Optional body with details
-- No explanations, just the message
-- Use the same language as the diff comments`;
-
 interface Config {
   apiKey: string;
   baseUrl: string;
   model: string;
+  lang: "en" | "zh";
 }
 
 const getConfig = (): Config => {
@@ -24,11 +15,36 @@ const getConfig = (): Config => {
     apiKey,
     baseUrl: process.env.AI_GIT_URL || "https://api.openai.com/v1",
     model: process.env.AI_GIT_MODEL || "gpt-4o-mini",
+    lang: (process.env.AI_GIT_LANG as "en" | "zh") || "en",
   };
 };
 
-export const generate = async (diff: string): Promise<string> => {
-  const { apiKey, baseUrl, model } = getConfig();
+const buildPrompt = (lang: "en" | "zh"): string => {
+  if (lang === "zh") {
+    return `你是一个 git commit message 生成器。
+分析 diff 并生成简洁的 commit message，遵循 Conventional Commits 规范。
+类型: feat, fix, docs, style, refactor, test, chore, perf, ci, build
+
+规则:
+- 第一行: type(scope): 简短描述 (最多50字符)
+- 可选的详细说明正文
+- 不要解释，只输出 commit message
+- 使用中文`;
+  }
+  return `You are a git commit message generator.
+Analyze the diff and generate a concise commit message following Conventional Commits.
+Types: feat, fix, docs, style, refactor, test, chore, perf, ci, build
+
+Rules:
+- First line: type(scope): short description (max 50 chars)
+- Optional body with details
+- No explanations, just the message
+- Use English`;
+};
+
+export const generate = async (diff: string, lang?: "en" | "zh"): Promise<string> => {
+  const { apiKey, baseUrl, model, lang: configLang } = getConfig();
+  const finalLang = lang || configLang;
   const content = diff.length > MAX_DIFF ? diff.slice(0, MAX_DIFF) + "\n...truncated" : diff;
 
   const res = await fetch(`${baseUrl}/chat/completions`, {
@@ -40,7 +56,7 @@ export const generate = async (diff: string): Promise<string> => {
     body: JSON.stringify({
       model,
       messages: [
-        { role: "system", content: PROMPT },
+        { role: "system", content: buildPrompt(finalLang) },
         { role: "user", content: `Diff:\n${content}` },
       ],
       max_tokens: 300,
