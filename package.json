@@ -1,0 +1,28 @@
+{
+  "name": "ai-gitcommit",
+  "version": "1.0.0",
+  "description": "AI-powered git commit message generator",
+  "main": "dist/index.js",
+  "bin": {
+    "ai-gitcommit": "dist/index.js"
+  },
+  "scripts": {
+    "build": "tsc",
+    "dev": "ts-node src/index.ts"
+  },
+  "keywords": ["git", "commit", "ai", "cli"],
+  "author": "",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "dependencies": {
+    "@inquirer/prompts": "^7.0.0",
+    "commander": "^12.1.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "ts-node": "^10.9.0",
+    "typescript": "^5.5.0"
+  }
+}
