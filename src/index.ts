@@ -8,7 +8,7 @@ import { generate } from "./ai";
 const program = new Command();
 
 program
-  .name("ai-gitcommit")
+  .name("aigc")
   .version("1.0.0")
   .option("-y, --yes", "skip confirmation", false)
   .option("-l, --lang <lang>", "language: en or zh", "en")

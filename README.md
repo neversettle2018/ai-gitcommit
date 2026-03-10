@@ -1,11 +1,11 @@
-# ai-gitcommit
+# aigc - AI Git Commit
 
-AI-powered git commit message generator.
+AI-powered git commit message generator. Stage your changes, run `aigc`, and let AI write your commits.
 
 ## Install
 
 ```bash
-npm install -g ai-gitcommit
+npm install -g aigc
 ```
 
 ## Usage
@@ -14,8 +14,15 @@ npm install -g ai-gitcommit
 # Stage your changes first
 git add .
 
-# Generate and commit
-ai-gitcommit
+# Generate and commit (interactive)
+aigc
+
+# Chinese output
+aigc -l zh
+
+# Auto commit without confirmation
+aigc -y
+aigc -l zh -y
 ```
 
 ## Options
@@ -23,25 +30,40 @@ ai-gitcommit
 | Option | Description |
 |--------|-------------|
 | `-y, --yes` | Skip confirmation, auto commit |
-| `-m, --model` | Specify AI model |
+| `-l, --lang <lang>` | Language: `en` (default) or `zh` |
 | `-v, --version` | Show version |
+| `-h, --help` | Show help |
 
 ## Configuration
 
 Set environment variables:
 
 ```bash
+# Required
 export AI_GIT_KEY="your-api-key"
-export AI_GIT_URL="https://api.openai.com/v1"  # optional
-export AI_GIT_MODEL="gpt-4o-mini"              # optional
+
+# Optional
+export AI_GIT_URL="https://api.openai.com/v1"
+export AI_GIT_MODEL="gpt-4o-mini"
+export AI_GIT_LANG="en"  # default language
 ```
 
-Or use `.env` file:
+### Supported APIs
+
+Any OpenAI-compatible API:
+
+- **OpenAI**: `https://api.openai.com/v1`
+- **DeepSeek**: `https://api.deepseek.com/v1`
+- **Alibaba Qwen**: `https://coding.dashscope.aliyuncs.com/v1`
+- **More...**
+
+### Example (Qwen)
 
 ```bash
-AI_GIT_KEY=your-api-key
-AI_GIT_URL=https://api.openai.com/v1
-AI_GIT_MODEL=gpt-4o-mini
+export AI_GIT_KEY="your-qwen-api-key"
+export AI_GIT_URL="https://coding.dashscope.aliyuncs.com/v1"
+export AI_GIT_MODEL="qwen3.5-plus"
+export AI_GIT_LANG="zh"
 ```
 
 ## License

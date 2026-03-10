@@ -4,7 +4,7 @@
   "description": "AI-powered git commit message generator",
   "main": "dist/index.js",
   "bin": {
-    "ai-gitcommit": "dist/index.js"
+    "aigc": "dist/index.js"
   },
   "scripts": {
     "build": "tsc",

@@ -1,4 +1,7 @@
 import { execSync } from "child_process";
+import { writeFileSync, unlinkSync } from "fs";
+import { tmpdir } from "os";
+import { join } from "path";
 
 const MAX_BUFFER = 50 * 1024 * 1024; // 50MB
 
@@ -22,8 +25,14 @@ export const getDiff = (): string => {
 };
 
 export const commit = (msg: string): void => {
-  execSync(`git commit -m "${msg.replace(/"/g, '\\"')}"`, {
-    stdio: "inherit",
-    maxBuffer: MAX_BUFFER,
-  });
+  const tmpFile = join(tmpdir(), `git-commit-${Date.now}.txt`);
+  writeFileSync(tmpFile, msg, "utf-8");
+  try {
+    execSync(`git commit -F "${tmpFile}"`, {
+      stdio: "inherit",
+      maxBuffer: MAX_BUFFER,
+    });
+  } finally {
+    unlinkSync(tmpFile);
+  }
 };
